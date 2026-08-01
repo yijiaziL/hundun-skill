@@ -2,7 +2,26 @@
 
 > 女娲造人、仓颉造字、达尔文进化——三术合一：从混沌素材中开天辟地，造出可运行的思维 Skill，并让它持续进化。
 
+**[简体中文](README.md) · [English](README_EN.md)**
+
 **一句话**：一个覆盖 Skill 全生命周期的元技能——**造**（蒸馏人物/主题的思维成 Skill）、**验**（9 维质量评审 + 效果实测）、**进**（自主优化循环 + 棘轮回滚）、**更**（增量更新）。
+
+---
+
+## 安装
+
+```bash
+npx skills add yijiaziL/hundun-skill
+```
+
+或在 Claude Code / 任意 Agent Skills 兼容环境（Claude Code、Codex、Cursor、OpenClaw、Hermes 等）中，将本仓库复制到你的 skills 目录：
+
+```bash
+git clone https://github.com/yijiaziL/hundun-skill.git
+# 把整个目录放进你的 skills 目录（如 .claude/skills/hundun/）
+```
+
+安装后直接对话触发：「蒸馏XX」「优化XX skill」「评估我的skills」。
 
 ---
 
