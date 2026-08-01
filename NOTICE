@@ -1,0 +1,23 @@
+# NOTICE
+
+## hundun（混沌）· Skill
+
+This project is an integrated meta-skill that combines three MIT-licensed
+open-source projects. The original projects and their copyright holders are
+listed below. Full license texts are preserved at the paths indicated.
+
+hundun 项目整合了三个 MIT 开源项目。各原版项目及版权人如下，完整许可文本
+随原版目录保留。
+
+## Integrated projects / 整合来源
+
+| Component | Original project | Copyright | License | Preserved at |
+|-----------|-----------------|-----------|---------|--------------|
+| 女娲造人（distill mindset from a person） | [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) | Copyright (c) 2026 Huashu (花叔) | MIT | `references/nuwa/LICENSE` |
+| 仓颉造字（cognitive implantation from materials） | [Yeadon8888/cangjie-skill](https://github.com/Yeadon8888/cangjie-skill) | Copyright (c) 2026 cangjie-skill contributors | MIT | `references/cangjie/LICENSE` |
+| 达尔文进化（autonomous skill optimization） | [alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill) | Copyright (c) 2026 alchaincyf (花叔) | MIT | `references/darwin/LICENSE` |
+
+The integration layer (SKILL.md routing and orchestration, README, LICENSE,
+NOTICE) is Copyright (c) 2026 yijiaziL, released under the MIT License.
+整合层（SKILL.md 路由与编排、README、LICENSE、NOTICE）版权归 yijiaziL 所有，
+以 MIT 许可发布。
