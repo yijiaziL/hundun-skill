@@ -98,5 +98,6 @@ Full trigger words, tiers, checkpoints and anti-pattern blacklist live in `SKILL
 
 ## Version status
 
+- **v1.1 (2026-08-02)**: self-optimized — `{skills-dir}` runtime-neutral path placeholder (fixes hardcoded `.claude/skills` self-contradiction), results.tsv location clarified, dry_run criteria, no-git backup round naming; used this skill's Darwin flow to optimize all 7 local skills (12-0 paired keep).
 - **v1.0 (2026-08-01)**: merged skill complete; original content fully synced (nuwa 136 / cangjie 22 / darwin 37 files); examples fully synced.
 - Known not synced: nuwa's `promo/` marketing assets (PDF/MP4/GIF, non-functional, ~tens of MB) — can be added on request.

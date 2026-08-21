@@ -99,5 +99,6 @@ hundun 整合了 GitHub 上爆火的三款 Claude Code / Agent Skills 生态的�
 
 ## 版本状态
 
+- **v1.1（2026-08-02）**：自举优化——`{skills-dir}` runtime-neutral 路径占位（修复写死 `.claude/skills` 的自相矛盾）、results.tsv 路径明确、dry_run 判定口径、无 git 备份 round 命名；已用本 skill 的达尔文流程完成全环境 7 个 skill 的优化（paired 验证 12-0 全 keep）。
 - **v1.0（2026-08-01）**：三术合一合并版完成；三份原版内容同步完整（nuwa 136 / cangjie 22 / darwin 37 文件）；examples 全量同步。
 - 已知未同步：nuwa 的 `promo/` 宣传材料（PDF/MP4/GIF，非功能，约几十 MB）——需要时再补。

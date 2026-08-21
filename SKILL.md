@@ -51,7 +51,7 @@ description: |
 | 对象是谁 | 用户说的名字 | 主题 vs 人物：需求指向"某种思考方式"→人物；指向"领域方法论"→主题 Skill |
 | 聚焦方向 | 全面画像 | 可选：决策方式/创业思维/人生哲学等单维度 |
 | 用途 | 思维顾问 | 可选：决策参考/角色扮演 |
-| 新建 or 更新 | 新建 | 检查 `.claude/skills/` 是否已有该人物 skill |
+| 新建 or 更新 | 新建 | 检查 `{skills-dir}/` 是否已有该人物 skill |
 | **素材** | 无（网络搜索） | 用户有书/访谈/PDF/字幕 → **素材驱动模式**；只有名字 → **网络驱动模式**；两者都有 → 素材为主、网搜补缺 |
 | **蒸馏档位** | 标准 | 快速（3 维×5 来源，约标准 1/3 成本）/ 标准（6 维完整）/ 深度（6 维+一手素材全量下载）。开跑前必须告知成本量级 |
 | 模糊需求 | — | 走诊断（见下） |
@@ -63,13 +63,15 @@ description: |
 ## Phase 2：创建产物目录
 
 ```
-.claude/skills/[person-name]-perspective/        # 主题则为 [topic]-framework/
+{skills-dir}/[person-name]-perspective/        # 主题则为 [topic]-framework/；{skills-dir} 指当前 runtime 的 skills 目录
 ├── SKILL.md                          # 最终产物
 ├── scripts/                          # 工具脚本（可选）
 └── references/
     ├── research/                     # 调研结果（必存！不存文件的调研等于没做）
     └── sources/                      # 一手素材（用户提供 + 下载）
 ```
+
+**路径适配**：`{skills-dir}` 按当前 runtime 解析——Claude Code 为 `.claude/skills/`，Reasonix 为 `.reasonix/skills/`，其他 Agent Skills 兼容 runtime 见其文档。产物必须放在当前 runtime 实际生效的 skills 目录内。
 
 **自包含原则（铁律）**：所有调研文件必须在 skill 目录内部。复制整个目录就能独立使用，不依赖任何外部文件。
 
@@ -118,7 +120,7 @@ description: |
 
 ### 工具辅助与已装信息获取 Skill（原版 nuwa Phase 1）
 
-Phase 3 启动前主动扫描 `.claude/skills/`，有可用 skill 优先调用（比 WebSearch 稳定高效）：`gemini-video`（本地视频转 transcript）、`web-article-reader`（精确读网页全文）、`agent-reach`（多渠道获取）、`huashu-research`（结构化深度调研）、`pdf`（读 PDF 书籍）。
+Phase 3 启动前主动扫描 `{skills-dir}/`，有可用 skill 优先调用（比 WebSearch 稳定高效）：`gemini-video`（本地视频转 transcript）、`web-article-reader`（精确读网页全文）、`agent-reach`（多渠道获取）、`huashu-research`（结构化深度调研）、`pdf`（读 PDF 书籍）。
 
 工具脚本（原版 nuwa 自带，见 `references/nuwa/scripts/`）：
 - `download_subtitles.sh <YouTube_URL> [输出目录]` → 自动优先人工字幕→中文→英文→自动生成字幕
@@ -249,7 +251,7 @@ Phase 3 启动前主动扫描 `.claude/skills/`，有可用 skill 优先调用�
 
 ## Phase 8：交付
 
-- 写入 `.claude/skills/[person-name]-perspective/SKILL.md`，展示使用方式（「用X的方式帮我分析这个问题」）
+- 写入 `{skills-dir}/[person-name]-perspective/SKILL.md`，展示使用方式（「用X的方式帮我分析这个问题」）
 - 标注创建者归属与调研时间
 - 产物即普通 skill，可随时再走进化流程
 
@@ -263,9 +265,9 @@ Phase 3 启动前主动扫描 `.claude/skills/`，有可用 skill 优先调用�
 ## Phase E-0：初始化
 
 ```
-1. 确认范围：全部 skills（扫 .claude/skills/*/SKILL.md）或用户指定
-2. git 分支 auto-optimize/YYYYMMDD-HHMM（无 git 环境→文件备份 SKILL.md.bak.YYYYMMDD-HHMM）
-3. 初始化 results.tsv（9 列：timestamp/commit/skill/old_score/new_score/status/dimension/note/eval_mode）
+1. 确认范围：全部 skills（扫 `{skills-dir}/*/SKILL.md`）或用户指定
+2. git 分支 auto-optimize/YYYYMMDD-HHMM（无 git 环境→文件备份，命名 `SKILL.md.bak.<YYYYMMDD-HHMM>.<round>`，round 从 0 起；回滚时用对应 round 的备份覆盖）
+3. 初始化 results.tsv（9 列：timestamp/commit/skill/old_score/new_score/status/dimension/note/eval_mode），存放于本 skill 所在目录（如 `{skills-dir}/hundun/results.tsv`）
 4. 无 git 时：revert 用备份文件覆盖
 ```
 
@@ -303,7 +305,7 @@ Phase 3 启动前主动扫描 `.claude/skills/`，有可用 skill 优先调用�
 
 **评分规则**：维度 1-7、9 打 1-10 分 × 权重，维度 8 跑测试打 1-10 分，总分 = Σ(维度分×权重)/10。
 **⚠️ 绝对总分只用于 triage**（哪支最弱先改谁），绝不用于 keep/revert——同一文本换 judge 可摆 ±8 分。keep/revert 一律 Phase E-2 的 paired 比较。
-**子 agent 不可用时**：维度 8 退化为干跑验证并在 results.tsv 标 `dry_run`；dry_run 比例 >30% → 评估失效警告。
+**子 agent 不可用或预算受限时**：维度 8 退化为干跑验证并在 results.tsv 标 `dry_run`；**dry_run 判定**：子 agent 超时/环境不支持/用户预算限制 → 干跑；**计数口径** = 本批评估中 dry_run 的 skill 数 ÷ 总 skill 数，**>30% → 评估失效警告**（结果仅供参考，不建议据此做 keep/revert）。
 
 ### Runtime 适配性审查（gate 项）
 

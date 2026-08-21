@@ -1,0 +1,11 @@
+timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
+20260802T1312	paired	handoff	52.0	3-0 better	keep	dim3+dim4	新增失败模式降级表+🔴CHECKPOINT	paired
+20260802T1313	paired	handoff	-	3-0 better (1 clear+2 slight)	keep	dim9	新增反例黑名单5条（其中4条与前文重复，judge 提示边际收益递减）	paired
+20260802T1315	paired	handoff	-	-	keep	dim1	frontmatter 补中英触发词+防呆句	paired
+20260802T1319	paired	grill-me	30行基线	3-0 better	keep	dim1+3+4+9	补触发词/失败表/CHECKPOINT/黑名单	paired
+20260802T1319	paired	github-trending	37行基线	3-0 better	keep	dim1+3+4+9	同上+呈现确认	paired
+20260802T1319	paired	tdd	67行基线	3-0 better	keep	dim1+3+4+9	补行为清单/切片检查点/失败表/黑名单	paired
+20260802T1319	paired	diagnosing-bugs	75行基线	3-0 better	keep	dim1+3+4+9	补假设确认检查点/迭代上限/失败表/黑名单	paired
+20260802T1319	paired	teach	114行基线	3-0 better	keep	dim1+3+4+9	补使命/课后检查点/失败表/黑名单	paired
+20260802T1319	baseline	hundun	-	77.8	baseline	-	自评：dim8实测5分最弱（本次跑通1次handoff全流程）；dim7架构8分（426行可精简）	full_test
+20260802T1323	paired	hundun	77.8	~81（估）	keep	dim3+5+6+7	runtime-neutral：{skills-dir}占位+results.tsv路径+dry_run口径+备份round	paired
