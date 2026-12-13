@@ -414,8 +414,9 @@ for each skill（按基线分从低到高）:
 | `references/research-guide.md` | 仓颉原版 | 素材分块/文件格式/命名规范（采集 Phase 3 用） |
 | `references/extraction-framework.md` | 仓颉原版 | 提取方法论细节（提炼 Phase 4 用；女娲版方法论见 `references/nuwa/references/extraction-framework.md`） |
 | `references/fidelity-scorecard.md` | 女娲原版 | 产物保真度评分卡 |
-| `scripts/quality_check.py` | 仓颉原版（11 项自检） | 产物质量自检（女娲版 6 项见 `references/nuwa/scripts/quality_check.py`） |
-| `scripts/compile-prompt.py` | 仓颉原版 | Skill → system prompt 编译器 |
+| `scripts/quality_check.py` | 仓颉原版（12 项 v3 自检） | 产物质量自检（女娲版见 `references/nuwa/scripts/quality_check.py`） |
+| `scripts/compile-prompt.py` | 仓颉原版 | Skill → API system prompt 编译器（只接受完整的仓颉 v3 Skill） |
+| `tests/test_tools.py` | 仓颉原版（仅调整示例路径） | 两个工具的单元测试：`python -m unittest tests.test_tools` |
 | `references/nuwa/` | 女娲原版完整 | 权威原文：SKILL.md + references + scripts |
 | `references/cangjie/` | 仓颉原版完整 | 权威原文：SKILL.md + references + scripts + examples（PG/阿德勒/峰哥） |
 | `references/darwin/` | 达尔文原版完整 | 权威原文：SKILL.md + references + scripts + templates + assets |

@@ -56,9 +56,11 @@ hundun/
 │   ├── nuwa/                         # Full nuwa original (136 files: SKILL.md + references + scripts + 14 shipped examples)
 │   ├── cangjie/                      # Full cangjie original (22 files, incl. PG/Adler examples)
 │   └── darwin/                       # Full darwin original (37 files: rubric evidence + templates + assets)
-└── scripts/
-    ├── quality_check.py              # 11-point auto quality check for produced Skills (from cangjie)
-    └── compile-prompt.py             # Skill → system prompt compiler (nuwa + cangjie dual-template, v1.2)
+├── scripts/                          # Cangjie's original tools, byte-identical to upstream as of 2026-09-18
+│   ├── quality_check.py              # 12-point quality self-check for produced Skills (Cangjie v3 template)
+│   └── compile-prompt.py             # Skill → API system prompt compiler (Cangjie v3 template)
+└── tests/
+    └── test_tools.py                 # Unit tests for both tools (from cangjie; only the examples path changed)
 ```
 
 ---
@@ -79,29 +81,35 @@ Full trigger words, tiers, checkpoints and anti-pattern blacklist live in `SKILL
 
 ## scripts
 
-Two bundled scripts for quality-checking produced Skills and deploying them to APIs. Requires Python 3.8+ (`quality_check.py` is also compatible down to 3.7).
+The two tools under `scripts/` are Cangjie's originals, **byte-identical** to upstream [Yeadon8888/cangjie-skill](https://github.com/Yeadon8888/cangjie-skill) as of 2026-09-18 (commit `51ebd55`), built for the Cangjie v3 template (the default product template of this project's creation flow). Standard library only, no third-party dependencies (verified here on Python 3.13).
 
 ### quality_check.py — quality self-check for produced Skills
 
-Runs **11 checks** (6 from Nuwa + 5 from Cangjie) on a generated SKILL.md: mental-model count, model limitations, expression DNA, honesty boundary, inner tensions, primary-source ratio, trigger conditions, reasoning steps, reasoning traces, anti-pattern guardrail, and Harness Engine.
+Runs **12 checks** on a generated SKILL.md: core structure, belief-formation stories, decision reflection, first-person failures, inner contradictions, cognitive boundaries, thinking habits, no explicit steps, first person, red lines, voice signals, sources.
 
 ```bash
 python scripts/quality_check.py <path-to-SKILL.md>
 # e.g. python scripts/quality_check.py references/cangjie/examples/paul-graham-perspective/SKILL.md
 ```
 
-Prints PASS/FAIL with details per item, then a pass count and delivery advice; exits 0 when all pass, 1 otherwise (CI-friendly).
+Prints PASS/FAIL with details per item, then a pass count; exits 0 when all pass, 1 otherwise.
 
 ### compile-prompt.py — Skill → API system prompt compiler
 
-Compiles a CLI-oriented SKILL.md into a compact system prompt (first-person, with role-play rules and other CLI-only content stripped) for Web API calls. **Since v1.2 it supports both the Nuwa template and the Cangjie v2 template** (auto-detected, Nuwa first), so Cangjie-template Skills no longer compile to an empty shell.
+Compiles a CLI-oriented SKILL.md into a system prompt for API use: keeps the cognitive context (beliefs with formation stories, decisions with reflection, failures, contradictions, boundaries) and thinking habits, and drops template notes and other CLI-only content. **Accepts only a complete Cangjie v3 Skill** — a missing required section raises an error instead of producing an empty shell.
 
 ```bash
-python scripts/compile-prompt.py <path-to-SKILL.md>
-# e.g. python scripts/compile-prompt.py references/nuwa/examples/munger-perspective/SKILL.md
+python scripts/compile-prompt.py <path-to-SKILL.md>              # print to stdout
+python scripts/compile-prompt.py <path-to-SKILL.md> -o prompt.txt # write to a file (UTF-8)
 ```
 
-Prints the compiled prompt's length and full text, ready to paste as an API system prompt. The 14+ shipped examples under `references/*/examples/` can be used to test both scripts directly.
+### Tests
+
+```bash
+python -m unittest tests.test_tools
+```
+
+Runs the quality gate over the shipped examples in `references/cangjie/examples/`, and checks that the compiler keeps key content and rejects an incomplete Skill.
 
 ---
 
@@ -128,11 +136,11 @@ Prints the compiled prompt's length and full text, ready to paste as an API syst
 
 ## Version status
 
-- **v1.2 (2026-12-13)**: scripts toolchain fixes & enhancements (the three originals under `references/` are untouched) —
-  - `compile-prompt.py`: added **Cangjie v2 template** extraction (我是谁 / 我的认知上下文 / 我看问题的方式 / 我绝不会做的事 / 我说话的方式) — previously only the Nuwa template (身份卡 / 核心心智模型 / 表达DNA) was supported, so Cangjie-template Skills compiled to an empty shell. Nuwa handling kept as the priority branch, plus its "### 拒绝" anti-pattern list extraction restored; fixed `read_text` missing encoding that broke UTF-8 reads on Windows (GBK); friendly error when the file does not exist.
-  - `quality_check.py`: added `from __future__ import annotations` for Python 3.7/3.8 compatibility (`tuple[bool, str]` raised `TypeError` at definition time on 3.8).
-  - Verified: Cangjie example paul-graham 152-char shell → 1537-char full extraction; Nuwa example munger unchanged except anti-patterns restored; both scripts pass `py_compile`.
+- **v1.2 (2026-12-13)**: aligned with upstream (the three original snapshots under `references/` are untouched) —
+  - `scripts/` replaced with cangjie's official upstream version of 2026-09-18 (commit `51ebd55`), byte-identical: `quality_check.py` now runs 12 v3 checks (belief-formation stories, decision reflection, no explicit steps, etc.), and `compile-prompt.py` keeps the full cognitive context and supports `-o`. The previous snapshot matched an older template structure, so it produced false FAILs and empty-shell output on v3 products.
+  - Added `tests/test_tools.py` (from cangjie; only the examples path changed to `references/cangjie/examples/`); 3 tests pass.
   - README: refreshed upstream star counts (measured 2026-12-13) and added a scripts usage section.
+  - Erratum: earlier the same day, commit `9db131b6` had swapped in a self-made rewrite of these two scripts (truncated content, kept the old checks). That version is superseded by this one.
 - **v1.1 (2026-08-02)**: self-optimized — `{skills-dir}` runtime-neutral path placeholder (fixes hardcoded `.claude/skills` self-contradiction), results.tsv location clarified, dry_run criteria, no-git backup round naming; used this skill's Darwin flow to optimize all 7 local skills (12-0 paired keep).
 - **v1.0 (2026-08-01)**: merged skill complete; original content fully synced (nuwa 136 / cangjie 22 / darwin 37 files); examples fully synced.
 - Known not synced: nuwa's `promo/` marketing assets (PDF/MP4/GIF, non-functional, ~tens of MB) — can be added on request.

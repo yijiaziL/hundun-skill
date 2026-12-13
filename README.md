@@ -55,9 +55,11 @@ hundun 整合了 GitHub 上爆火的三款 Claude Code / Agent Skills 生态的�
 │   ├── nuwa/                         # 女娲原版完整（136 文件：SKILL.md + references + scripts + 14 个成品示例）
 │   ├── cangjie/                      # 仓颉原版完整（22 文件，含 PG/阿德勒/峰哥示例）
 │   └── darwin/                       # 达尔文原版完整（37 文件：rubric 依据 + templates + assets）
-└── scripts/
-    ├── quality_check.py              # 产物 11 项自动质量自检（仓颉原版）
-    └── compile-prompt.py             # Skill → system prompt 编译器（女娲/仓颉双模板，v1.2 增强）
+├── scripts/                          # 仓颉原版工具，与上游 2026-09-18 版逐字节一致
+│   ├── quality_check.py              # 产物 12 项质量自检（仓颉 v3 模板）
+│   └── compile-prompt.py             # Skill → API system prompt 编译器（仓颉 v3 模板）
+└── tests/
+    └── test_tools.py                 # 两个工具的单元测试（仓颉原版，仅调整示例路径）
 ```
 
 ---
@@ -80,29 +82,35 @@ hundun 整合了 GitHub 上爆火的三款 Claude Code / Agent Skills 生态的�
 
 ## scripts 工具
 
-两个随附脚本用于产物的质量自检与 API 部署，依赖 Python 3.8+（`quality_check.py` 已向下兼容 3.7）。
+`scripts/` 下是仓颉原版的两个工具，与上游 [Yeadon8888/cangjie-skill](https://github.com/Yeadon8888/cangjie-skill) 2026-09-18 版（commit `51ebd55`）**逐字节一致**，针对仓颉 v3 模板（本项目创世流程的默认产物模板）。纯标准库，无第三方依赖（本仓库在 Python 3.13 上验证）。
 
 ### quality_check.py —— 产物质量自检
 
-对生成的 SKILL.md 跑 **11 项检查**（女娲 6 项 + 仓颉 5 项）：心智模型数量、模型局限性、表达 DNA、诚实边界、内在张力、一手来源占比、触发条件、推理步骤、推理示例链、反模式护栏、Harness Engine。
+对生成的 SKILL.md 跑 **12 项检查**：核心结构、信念形成故事、关键决策反思、本人失败、内在矛盾、认知边界、思维习惯、禁止显式步骤、第一人称、红线、表达信号、素材来源。
 
 ```bash
 python scripts/quality_check.py <SKILL.md路径>
 # 例：python scripts/quality_check.py references/cangjie/examples/paul-graham-perspective/SKILL.md
 ```
 
-逐项打印 PASS/FAIL 与细节，末尾给出通过计数与交付建议；全部通过退出码 0，否则 1（可直接接 CI）。
+逐项打印 PASS/FAIL 与细节，末尾给出通过计数；全部通过退出码 0，否则 1。
 
 ### compile-prompt.py —— Skill → API system prompt 编译器
 
-把为 CLI 设计的 SKILL.md 编译成精简的 system prompt（第一人称、剥离角色扮演规则等 CLI 专用内容），用于 Web API 调用。**v1.2 起同时支持女娲模板与仓颉 v2 模板**（自动识别、女娲优先），仓颉模板产物不再被编译成空壳。
+把为 CLI 设计的 SKILL.md 编译成 API 用的 system prompt：保留认知上下文（信念及形成故事、决策与反思、失败、矛盾、边界）和思维习惯，去掉模板说明等 CLI 专用内容。**只接受完整的仓颉 v3 Skill**，缺少必需 section 会直接报错，不会输出空壳。
 
 ```bash
-python scripts/compile-prompt.py <SKILL.md路径>
-# 例：python scripts/compile-prompt.py references/nuwa/examples/munger-perspective/SKILL.md
+python scripts/compile-prompt.py <SKILL.md路径>               # 打印到标准输出
+python scripts/compile-prompt.py <SKILL.md路径> -o prompt.txt  # 写入文件（UTF-8）
 ```
 
-输出编译后的 prompt 字符数与全文，可直接复制为 API 的 system prompt。仓库自带 14+ 成品示例（`references/*/examples/`）可直接用于测试这两个脚本。
+### 测试
+
+```bash
+python -m unittest tests.test_tools
+```
+
+对 `references/cangjie/examples/` 下的成品跑质量门，并验证编译器保留关键内容、拒绝不完整的 Skill。
 
 ---
 
@@ -129,11 +137,11 @@ python scripts/compile-prompt.py <SKILL.md路径>
 
 ## 版本状态
 
-- **v1.2（2026-12-13）**：scripts 工具链修复与增强（`references/` 下三份原版未改动）——
-  - `compile-prompt.py`：新增**仓颉 v2 模板**（我是谁 / 我的认知上下文 / 我看问题的方式 / 我绝不会做的事 / 我说话的方式）提取支持——此前仅支持女娲模板（身份卡 / 核心心智模型 / 表达DNA），对仓颉模板产物会编译成空壳；女娲模板保留为优先分支，并补全其「### 拒绝」反模式列表提取；修复 `read_text` 未指定编码导致 Windows（GBK）读取 UTF-8 失败的问题；文件不存在时给出友好报错。
-  - `quality_check.py`：添加 `from __future__ import annotations`，兼容 Python 3.7/3.8（`tuple[bool, str]` 注解在 3.8 定义期会抛 `TypeError`）。
-  - 验证：仓颉示例 paul-graham 编译结果由 152 字空壳 → 1537 字完整提取；女娲示例 munger 原有内容不变、反模式补全；两脚本 `py_compile` 通过。
-  - README：刷新上游 star 数据（2026-12-13 实测）、新增 scripts 用法说明章节。
+- **v1.2（2026-12-13）**：对齐上游（`references/` 下三份原版快照未改动）——
+  - `scripts/` 换为仓颉上游 2026-09-18 官方版（commit `51ebd55`），逐字节一致：`quality_check.py` 改为 12 项 v3 检查（信念形成故事、决策反思、禁止显式步骤等），`compile-prompt.py` 保留认知上下文全文并支持 `-o` 输出。此前的快照版本对应更早的模板结构，对 v3 产物会检查误报、编译出空壳。
+  - 新增 `tests/test_tools.py`（仓颉原版，仅把示例路径改为 `references/cangjie/examples/`），3 项测试通过。
+  - README：刷新上游 star 数据（2026-12-13 实测）、新增 scripts 用法说明。
+  - 勘误：同日较早的 commit `9db131b6` 曾用自改版替换这两个脚本（截断内容、沿用旧检查项），已被本次替换，以本条为准。
 - **v1.1（2026-08-02）**：自举优化——`{skills-dir}` runtime-neutral 路径占位（修复写死 `.claude/skills` 的自相矛盾）、results.tsv 路径明确、dry_run 判定口径、无 git 备份 round 命名；已用本 skill 的达尔文流程完成全环境 7 个 skill 的优化（paired 验证 12-0 全 keep）。
 - **v1.0（2026-08-01）**：三术合一合并版完成；三份原版内容同步完整（nuwa 136 / cangjie 22 / darwin 37 文件）；examples 全量同步。
 - 已知未同步：nuwa 的 `promo/` 宣传材料（PDF/MP4/GIF，非功能，约几十 MB）——需要时再补。
