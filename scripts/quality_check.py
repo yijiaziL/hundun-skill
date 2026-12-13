@@ -10,6 +10,8 @@
     python3 quality_check.py .claude/skills/elon-musk-perspective/SKILL.md
 """
 
+from __future__ import annotations
+
 import sys
 import re
 from pathlib import Path
