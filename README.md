@@ -55,7 +55,7 @@ hundun 整合了 GitHub 上爆火的三款 Claude Code / Agent Skills 生态的�
 │   └── darwin/                       # 达尔文原版完整（37 文件：rubric 依据 + templates + assets）
 └── scripts/
     ├── quality_check.py              # 产物 11 项自动质量自检（仓颉原版）
-    └── compile-prompt.py             # Skill → system prompt 编译器（仓颉原版）
+    └── compile-prompt.py             # Skill → system prompt 编译器（女娲/仓颉双模板，v1.2 增强）
 ```
 
 ---
@@ -99,6 +99,10 @@ hundun 整合了 GitHub 上爆火的三款 Claude Code / Agent Skills 生态的�
 
 ## 版本状态
 
+- **v1.2（2026-12-13）**：scripts 工具链修复与增强（`references/` 下三份原版未改动）——
+  - `compile-prompt.py`：新增**仓颉 v2 模板**（我是谁 / 我的认知上下文 / 我看问题的方式 / 我绝不会做的事 / 我说话的方式）提取支持——此前仅支持女娲模板（身份卡 / 核心心智模型 / 表达DNA），对仓颉模板产物会编译成空壳；女娲模板保留为优先分支，并补全其「### 拒绝」反模式列表提取；修复 `read_text` 未指定编码导致 Windows（GBK）读取 UTF-8 失败的问题；文件不存在时给出友好报错。
+  - `quality_check.py`：添加 `from __future__ import annotations`，兼容 Python 3.7/3.8（`tuple[bool, str]` 注解在 3.8 定义期会抛 `TypeError`）。
+  - 验证：仓颉示例 paul-graham 编译结果由 152 字空壳 → 1537 字完整提取；女娲示例 munger 原有内容不变、反模式补全；两脚本 `py_compile` 通过。
 - **v1.1（2026-08-02）**：自举优化——`{skills-dir}` runtime-neutral 路径占位（修复写死 `.claude/skills` 的自相矛盾）、results.tsv 路径明确、dry_run 判定口径、无 git 备份 round 命名；已用本 skill 的达尔文流程完成全环境 7 个 skill 的优化（paired 验证 12-0 全 keep）。
 - **v1.0（2026-08-01）**：三术合一合并版完成；三份原版内容同步完整（nuwa 136 / cangjie 22 / darwin 37 文件）；examples 全量同步。
 - 已知未同步：nuwa 的 `promo/` 宣传材料（PDF/MP4/GIF，非功能，约几十 MB）——需要时再补。

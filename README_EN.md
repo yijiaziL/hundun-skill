@@ -56,7 +56,7 @@ hundun/
 │   └── darwin/                       # Full darwin original (37 files: rubric evidence + templates + assets)
 └── scripts/
     ├── quality_check.py              # 11-point auto quality check for produced Skills (from cangjie)
-    └── compile-prompt.py             # Skill → system prompt compiler (from cangjie)
+    └── compile-prompt.py             # Skill → system prompt compiler (nuwa + cangjie dual-template, v1.2)
 ```
 
 ---
@@ -98,6 +98,10 @@ Full trigger words, tiers, checkpoints and anti-pattern blacklist live in `SKILL
 
 ## Version status
 
+- **v1.2 (2026-12-13)**: scripts toolchain fixes & enhancements (the three originals under `references/` are untouched) —
+  - `compile-prompt.py`: added **Cangjie v2 template** extraction (我是谁 / 我的认知上下文 / 我看问题的方式 / 我绝不会做的事 / 我说话的方式) — previously only the Nuwa template (身份卡 / 核心心智模型 / 表达DNA) was supported, so Cangjie-template Skills compiled to an empty shell. Nuwa handling kept as the priority branch, plus its "### 拒绝" anti-pattern list extraction restored; fixed `read_text` missing encoding that broke UTF-8 reads on Windows (GBK); friendly error when the file does not exist.
+  - `quality_check.py`: added `from __future__ import annotations` for Python 3.7/3.8 compatibility (`tuple[bool, str]` raised `TypeError` at definition time on 3.8).
+  - Verified: Cangjie example paul-graham 152-char shell → 1537-char full extraction; Nuwa example munger unchanged except anti-patterns restored; both scripts pass `py_compile`.
 - **v1.1 (2026-08-02)**: self-optimized — `{skills-dir}` runtime-neutral path placeholder (fixes hardcoded `.claude/skills` self-contradiction), results.tsv location clarified, dry_run criteria, no-git backup round naming; used this skill's Darwin flow to optimize all 7 local skills (12-0 paired keep).
 - **v1.0 (2026-08-01)**: merged skill complete; original content fully synced (nuwa 136 / cangjie 22 / darwin 37 files); examples fully synced.
 - Known not synced: nuwa's `promo/` marketing assets (PDF/MP4/GIF, non-functional, ~tens of MB) — can be added on request.
