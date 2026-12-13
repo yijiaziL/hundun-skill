@@ -35,7 +35,7 @@ hundun 整合了 GitHub 上爆火的三款 Claude Code / Agent Skills 生态的�
 | **仓颉造字** | [Yeadon8888/cangjie-skill](https://github.com/Yeadon8888/cangjie-skill)（308⭐） | 从素材植入认知：信念形成故事、真实决策、失败教训、内在矛盾（女娲的 15 度升级） |
 | **达尔文进化** | [alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill)（7.3k⭐） | 9 维 rubric 质量评估 + hill-climbing 自主优化 + paired 棘轮保留/回滚 |
 
-> ⭐ 为 2026-12-13 实时数据；上游仍在活跃演进（nuwa / darwin 本月均有提交），本仓库 `references/` 下的原版快照以 2026-08 同步为准。
+> ⭐ 为 2026-12-13 实时数据；上游仍在活跃演进（nuwa / darwin 本月均有提交）。本仓库 `references/` 下的原版快照已于 2026-12-13 同步至上游最新：nuwa `f6bd92f` / cangjie `3cc1e69` / darwin `92669bd`。
 
 **忠实原则**：合并版的每个环节均整合自原版三份文件；三份原版的完整内容（SKILL.md + references + scripts + templates + examples）原样保留在本 skill 的 `references/` 下，执行中遇到细节分歧以原版为准。**无任何自编的方法论内容。**
 
@@ -52,9 +52,9 @@ hundun 整合了 GitHub 上爆火的三款 Claude Code / Agent Skills 生态的�
 │   ├── research-guide.md             # 素材分块/文件格式/命名规范（仓颉原版）
 │   ├── extraction-framework.md       # 提取方法论（仓颉原版）
 │   ├── fidelity-scorecard.md         # 产物保真度评分卡（女娲原版）
-│   ├── nuwa/                         # 女娲原版完整（136 文件：SKILL.md + references + scripts + 14 个成品示例）
-│   ├── cangjie/                      # 仓颉原版完整（22 文件，含 PG/阿德勒/峰哥示例）
-│   └── darwin/                       # 达尔文原版完整（37 文件：rubric 依据 + templates + assets）
+│   ├── nuwa/                         # 女娲原版（177 文件：SKILL.md + references + scripts + 15 个成品示例；不含宣传素材）
+│   ├── cangjie/                      # 仓颉原版（23 文件，含 PG/阿德勒示例与 tests）
+│   └── darwin/                       # 达尔文原版（35 文件：rubric 依据 + templates + assets）
 ├── scripts/                          # 仓颉原版工具，与上游 2026-09-18 版逐字节一致
 │   ├── quality_check.py              # 产物 12 项质量自检（仓颉 v3 模板）
 │   └── compile-prompt.py             # Skill → API system prompt 编译器（仓颉 v3 模板）
@@ -137,6 +137,7 @@ python -m unittest tests.test_tools
 
 ## 版本状态
 
+- **v1.3（2026-12-13）**：`references/` 三份原版快照由 2026-08 版同步至上游最新——女娲 `f6bd92f`（v2.0.x，SKILL.md 重写，快照 136→177 文件）、仓颉 `3cc1e69`（22→23，收入 tests）、达尔文 `92669bd`（3.0.3，37→35）。同步后逐文件核对 git blob 哈希，与上游一致；根目录 `references/fidelity-scorecard.md` 同步为女娲最新版。**合并版 `SKILL.md` 的流程此时仍按女娲 v1 / 达尔文 2.x 写，尚未跟上这两次大版本改动。**
 - **v1.2（2026-12-13）**：对齐上游（`references/` 下三份原版快照未改动）——
   - `scripts/` 换为仓颉上游 2026-09-18 官方版（commit `51ebd55`），逐字节一致：`quality_check.py` 改为 12 项 v3 检查（信念形成故事、决策反思、禁止显式步骤等），`compile-prompt.py` 保留认知上下文全文并支持 `-o` 输出。此前的快照版本对应更早的模板结构，对 v3 产物会检查误报、编译出空壳。
   - 新增 `tests/test_tools.py`（仓颉原版，仅把示例路径改为 `references/cangjie/examples/`），3 项测试通过。
@@ -144,4 +145,4 @@ python -m unittest tests.test_tools
   - 勘误：同日较早的 commit `9db131b6` 曾用自改版替换这两个脚本（截断内容、沿用旧检查项），已被本次替换，以本条为准。
 - **v1.1（2026-08-02）**：自举优化——`{skills-dir}` runtime-neutral 路径占位（修复写死 `.claude/skills` 的自相矛盾）、results.tsv 路径明确、dry_run 判定口径、无 git 备份 round 命名；已用本 skill 的达尔文流程完成全环境 7 个 skill 的优化（paired 验证 12-0 全 keep）。
 - **v1.0（2026-08-01）**：三术合一合并版完成；三份原版内容同步完整（nuwa 136 / cangjie 22 / darwin 37 文件）；examples 全量同步。
-- 已知未同步：nuwa 的 `promo/` 宣传材料（PDF/MP4/GIF，非功能，约几十 MB）——需要时再补。
+- 已知未同步（均为非功能的宣传素材）：nuwa 的 `promo/`、`assets/`（PDF/MP4/GIF，约几十 MB）；darwin 的 `assets/darwin-3.0-launch.mp4`（4.7MB）与新版 `assets/hero.gif`（8.1MB），快照中保留的是旧版 `hero.gif`。需要时再补。

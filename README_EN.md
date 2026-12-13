@@ -35,7 +35,7 @@ hundun integrates three viral meta-skills from the Claude Code / Agent Skills ec
 | **Cangjie creates characters** (仓颉造字) | [Yeadon8888/cangjie-skill](https://github.com/Yeadon8888/cangjie-skill) (308⭐) | Cognitive implantation from raw materials: belief-formation stories, real decisions, failures, inner contradictions (a 15° upgrade of Nuwa) |
 | **Darwin evolves** (达尔文进化) | [alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill) (7.3k⭐) | 9-dimension rubric quality evaluation + hill-climbing autonomous optimization + paired ratchet keep/revert |
 
-> ⭐ live counts as of 2026-12-13; upstream is still actively evolving (nuwa / darwin both had commits this month). The original snapshots under `references/` date from the 2026-08 sync.
+> ⭐ live counts as of 2026-12-13; upstream is still actively evolving (nuwa / darwin both had commits this month). The original snapshots under `references/` were synced to upstream HEAD on 2026-12-13: nuwa `f6bd92f` / cangjie `3cc1e69` / darwin `92669bd`.
 
 **Fidelity principle**: every stage of this merged skill is integrated from the three original files; the complete original content (SKILL.md + references + scripts + templates + examples) is preserved verbatim under `references/`. When in doubt, the original files win. **No invented methodology.**
 
@@ -53,9 +53,9 @@ hundun/
 │   ├── research-guide.md             # Material chunking / file formats / naming (from cangjie)
 │   ├── extraction-framework.md       # Extraction methodology (from cangjie)
 │   ├── fidelity-scorecard.md         # Fidelity scorecard for produced Skills (from nuwa)
-│   ├── nuwa/                         # Full nuwa original (136 files: SKILL.md + references + scripts + 14 shipped examples)
-│   ├── cangjie/                      # Full cangjie original (22 files, incl. PG/Adler examples)
-│   └── darwin/                       # Full darwin original (37 files: rubric evidence + templates + assets)
+│   ├── nuwa/                         # Nuwa original (177 files: SKILL.md + references + scripts + 15 shipped examples; promo assets excluded)
+│   ├── cangjie/                      # Cangjie original (23 files, incl. PG/Adler examples and tests)
+│   └── darwin/                       # Darwin original (35 files: rubric evidence + templates + assets)
 ├── scripts/                          # Cangjie's original tools, byte-identical to upstream as of 2026-09-18
 │   ├── quality_check.py              # 12-point quality self-check for produced Skills (Cangjie v3 template)
 │   └── compile-prompt.py             # Skill → API system prompt compiler (Cangjie v3 template)
@@ -136,6 +136,7 @@ Runs the quality gate over the shipped examples in `references/cangjie/examples/
 
 ## Version status
 
+- **v1.3 (2026-12-13)**: the three original snapshots under `references/` were synced from their 2026-08 state to upstream HEAD — nuwa `f6bd92f` (v2.0.x, SKILL.md rewritten; snapshot 136→177 files), cangjie `3cc1e69` (22→23, tests included), darwin `92669bd` (3.0.3, 37→35). After syncing, every file's git blob hash was checked against upstream and matches; the top-level `references/fidelity-scorecard.md` was updated to nuwa's latest. **At this point the merged `SKILL.md` flow was still written against nuwa v1 / darwin 2.x and did not yet reflect these two major upstream changes.**
 - **v1.2 (2026-12-13)**: aligned with upstream (the three original snapshots under `references/` are untouched) —
   - `scripts/` replaced with cangjie's official upstream version of 2026-09-18 (commit `51ebd55`), byte-identical: `quality_check.py` now runs 12 v3 checks (belief-formation stories, decision reflection, no explicit steps, etc.), and `compile-prompt.py` keeps the full cognitive context and supports `-o`. The previous snapshot matched an older template structure, so it produced false FAILs and empty-shell output on v3 products.
   - Added `tests/test_tools.py` (from cangjie; only the examples path changed to `references/cangjie/examples/`); 3 tests pass.
@@ -143,4 +144,4 @@ Runs the quality gate over the shipped examples in `references/cangjie/examples/
   - Erratum: earlier the same day, commit `9db131b6` had swapped in a self-made rewrite of these two scripts (truncated content, kept the old checks). That version is superseded by this one.
 - **v1.1 (2026-08-02)**: self-optimized — `{skills-dir}` runtime-neutral path placeholder (fixes hardcoded `.claude/skills` self-contradiction), results.tsv location clarified, dry_run criteria, no-git backup round naming; used this skill's Darwin flow to optimize all 7 local skills (12-0 paired keep).
 - **v1.0 (2026-08-01)**: merged skill complete; original content fully synced (nuwa 136 / cangjie 22 / darwin 37 files); examples fully synced.
-- Known not synced: nuwa's `promo/` marketing assets (PDF/MP4/GIF, non-functional, ~tens of MB) — can be added on request.
+- Known not synced (all non-functional promotional assets): nuwa's `promo/` and `assets/` (PDF/MP4/GIF, ~tens of MB); darwin's `assets/darwin-3.0-launch.mp4` (4.7MB) and the new `assets/hero.gif` (8.1MB) — the snapshot keeps the previous `hero.gif`. Can be added on request.
